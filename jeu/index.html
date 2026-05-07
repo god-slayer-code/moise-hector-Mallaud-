@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu des Nombres</title>
+    <meta name="description" content="Testez vos réflexes avec ce jeu des nombres interactif.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Écran d'accueil -->
+        <div id="start-screen" class="screen active">
+            <div class="icon-pulse">🧠</div>
+            <h1><span class="speed">Speed</span> <span class="number">Number</span><br><span class="game">Game</span></h1>
+            <p class="subtitle">Teste ta mémoire !</p>
+            
+            <div class="rules-card">
+                <div class="rules-title">Consignes :</div>
+                <div class="rule">
+                    <span class="rule-icon">👀</span>
+                    <span>Mémorisez le nombre affiché pendant <strong>1 seconde</strong></span>
+                </div>
+                <div class="rule">
+                    <span class="rule-icon">🎯</span>
+                    <span>Trouve le bon chiffre sur le clavier</span>
+                </div>
+                <div class="rule">
+                    <span class="rule-icon">⏱️</span>
+                    <span>Tu as <strong>60 secondes</strong> pour marquer un max de points</span>
+                </div>
+                <div class="rule">
+                    <span class="rule-icon">🔥</span>
+                    <span>Enchaîne les bons chiffres pour une série plus fun !</span>
+                </div>
+            </div>
+            
+            <button id="start-btn" class="primary-btn">Lancer le jeu !</button>
+        </div>
+
+        <!-- Écran de jeu -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <div class="stat">
+                    <span class="label">Temps</span>
+                    <span id="timer" class="value">60s</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Score</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Série</span>
+                    <span id="streak" class="value">0</span>
+                </div>
+            </div>
+            
+            <div class="target-container">
+                <div id="target-number" class="number-display">?</div>
+                <div id="progress-container" class="progress-container hidden">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+
+            <div id="keypad" class="keypad hidden">
+                <button class="key-btn" data-val="1">1</button>
+                <button class="key-btn" data-val="2">2</button>
+                <button class="key-btn" data-val="3">3</button>
+                <button class="key-btn" data-val="4">4</button>
+                <button class="key-btn" data-val="5">5</button>
+                <button class="key-btn" data-val="6">6</button>
+                <button class="key-btn" data-val="7">7</button>
+                <button class="key-btn" data-val="8">8</button>
+                <button class="key-btn" data-val="9">9</button>
+                <button class="key-btn" data-val="10">10</button>
+            </div>
+
+            <div class="trail" id="score-trail"></div>
+        </div>
+
+        <!-- Écran de fin -->
+        <div id="end-screen" class="screen">
+            <h2>Fin du jeu</h2>
+            <p>Le temps est écoulé !</p>
+            <div class="score-board">
+                <span class="score-label">Votre score</span>
+                <div id="final-score" class="huge-score">0</div>
+            </div>
+            <button id="restart-btn" class="primary-btn">Rejouer</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
